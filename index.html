@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juego X-O (Tres en Raya)</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.contenedor{
+    text-align:center;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 20px rgba(0,0,0,.3);
+}
+
+h1{
+    color:#333;
+    margin-bottom:15px;
+}
+
+#turno{
+    font-size:22px;
+    margin-bottom:15px;
+    font-weight:bold;
+}
+
+.tablero{
+    display:grid;
+    grid-template-columns:repeat(3,100px);
+    grid-template-rows:repeat(3,100px);
+    gap:8px;
+    justify-content:center;
+}
+
+.celda{
+    width:100px;
+    height:100px;
+    background:#f0f0f0;
+    border-radius:10px;
+    font-size:50px;
+    font-weight:bold;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.celda:hover{
+    background:#d9f1ff;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:8px;
+    background:#4facfe;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0077ff;
+}
+
+#mensaje{
+    margin-top:20px;
+    font-size:22px;
+    font-weight:bold;
+    color:green;
+}
+</style>
+
+</head>
+<body>
+
+<div class="contenedor">
+
+<h1>Juego X - O</h1>
+
+<p id="turno">Turno: X</p>
+
+<div class="tablero" id="tablero">
+    <div class="celda" onclick="jugar(this,0)"></div>
+    <div class="celda" onclick="jugar(this,1)"></div>
+    <div class="celda" onclick="jugar(this,2)"></div>
+    <div class="celda" onclick="jugar(this,3)"></div>
+    <div class="celda" onclick="jugar(this,4)"></div>
+    <div class="celda" onclick="jugar(this,5)"></div>
+    <div class="celda" onclick="jugar(this,6)"></div>
+    <div class="celda" onclick="jugar(this,7)"></div>
+    <div class="celda" onclick="jugar(this,8)"></div>
+</div>
+
+<p id="mensaje"></p>
+
+<button onclick="reiniciar()">Reiniciar Juego</button>
+
+</div>
+
+<script>
+
+let turno="X";
+let tablero=["","","","","","","","",""];
+let juegoTerminado=false;
+
+const combinaciones=[
+[0,1,2],
+[3,4,5],
+[6,7,8],
+[0,3,6],
+[1,4,7],
+[2,5,8],
+[0,4,8],
+[2,4,6]
+];
+
+function jugar(celda,posicion){
+
+    if(tablero[posicion]!="" || juegoTerminado)
+        return;
+
+    tablero[posicion]=turno;
+    celda.innerHTML=turno;
+
+    if(verificarGanador()){
+
+        document.getElementById("mensaje").innerHTML=
+        "🏆 ¡Ganó el jugador "+turno+"!";
+        juegoTerminado=true;
+        return;
+    }
+
+    if(!tablero.includes("")){
+        document.getElementById("mensaje").innerHTML=
+        "🤝 ¡Empate!";
+        juegoTerminado=true;
+        return;
+    }
+
+    turno=(turno=="X")?"O":"X";
+    document.getElementById("turno").innerHTML="Turno: "+turno;
+
+}
+
+function verificarGanador(){
+
+    for(let c of combinaciones){
+
+        let a=c[0];
+        let b=c[1];
+        let d=c[2];
+
+        if(tablero[a] &&
+           tablero[a]==tablero[b] &&
+           tablero[a]==tablero[d]){
+
+            return true;
+        }
+
+    }
+
+    return false;
+
+}
+
+function reiniciar(){
+
+    tablero=["","","","","","","","",""];
+    turno="X";
+    juegoTerminado=false;
+
+    document.querySelectorAll(".celda").forEach(celda=>{
+        celda.innerHTML="";
+    });
+
+    document.getElementById("mensaje").innerHTML="";
+    document.getElementById("turno").innerHTML="Turno: X";
+
+}
+
+</script>
+
+</body>
+</html>
